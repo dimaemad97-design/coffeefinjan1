@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كوفي فنجان - Finjan Coffee</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #dfc5a4;       
+            --dark-brown: #4a2c11;     
+            --light-beige: #f4e4cd;    
+            --location-bg: #121212; /* خلفية قسم الموقع الداكنة */
+            --location-card: #1a1a1a; /* خلفية كارت الفرع */
+        }
+
+        body {
+            background-color: var(--bg-color) !important;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 1. الشريط العلوي */
+        .header {
+            background-color: var(--dark-brown);
+            width: 100%;
+            height: 120px;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--light-beige);
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-btn:hover { transform: scale(1.1); }
+        .nav-btn i { font-size: 2rem; margin-bottom: 5px; color: var(--light-beige); }
+        .nav-btn span { font-size: 1rem; font-weight: bold; color: var(--light-beige); text-transform: lowercase; }
+
+        /* 2. حبات القهوة الجانبية الخلفية */
+        .coffee-beans-bg {
+            position: absolute;
+            left: 0;
+            top: 120px;
+            bottom: 0;
+            width: 160px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .css-bean {
+            width: 22px;
+            height: 32px;
+            background-color: var(--dark-brown);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .css-bean::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background-color: var(--bg-color);
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+
+        .b1  { top: 40px;  left: 20px;  transform: rotate(15deg); }
+        .b2  { top: 60px;  left: 65px;  transform: rotate(-45deg) scale(0.85); }
+        .b3  { top: 120px; left: 35px;  transform: rotate(60deg) scale(1.1); }
+        .b4  { top: 160px; left: 80px;  transform: rotate(-20deg) scale(0.75); }
+        .b5  { top: 190px; left: 15px;  transform: rotate(110deg) scale(0.95); }
+        .b6  { top: 240px; left: 55px;  transform: rotate(-75deg) scale(1.05); }
+        .b7  { top: 290px; left: 95px;  transform: rotate(35deg) scale(0.8); }
+        .b8  { top: 320px; left: 25px;  transform: rotate(-15deg) scale(1.15); }
+        .b9  { top: 380px; left: 70px;  transform: rotate(50deg) scale(0.9); }
+        .b10 { top: 430px; left: 15px;  transform: rotate(-115deg) scale(0.7); }
+        .b11 { top: 470px; left: 85px;  transform: rotate(25deg) scale(1.0); }
+        .b12 { top: 520px; left: 40px;  transform: rotate(-40deg) scale(0.85); }
+
+        /* 3. الحاوية الرئيسية للشاشة الأولى */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: calc(100vh - 120px); 
+            padding: 20px;
+            z-index: 5;
+            position: relative;
+            width: 100%;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            color: var(--dark-brown);
+            margin-bottom: 60px; 
+        }
+
+        .brand-title h1 { font-weight: 900; font-size: 3.8rem; line-height: 1; }
+        .brand-title .coffee-text { font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; font-size: 4rem; line-height: 1; }
+
+        .modern-mini-cup {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            margin-top: 12px;
+        }
+
+        .modern-steam-line {
+            width: 2px;
+            height: 16px;
+            background: linear-gradient(to top, var(--dark-brown), transparent);
+            border-radius: 50%;
+            margin-bottom: 5px;
+            animation: modernSteam 1.8s ease-in-out infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes modernSteam {
+            0% { transform: translateY(3px) scaleY(0.6); opacity: 0; }
+            50% { transform: translateY(-2px) scaleY(1.1) translateX(1px); opacity: 0.8; }
+            100% { transform: translateY(-8px) scaleY(0.6); opacity: 0; }
+        }
+
+        .modern-cup-body {
+            position: relative;
+            width: 40px;
+            height: 26px;
+            border: 3px solid var(--dark-brown);
+            border-radius: 0 0 18px 18px;
+        }
+
+        .modern-cup-body::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            width: 40px;
+            height: 5px;
+            border: 3px solid var(--dark-brown);
+            border-radius: 50%;
+            background-color: var(--bg-color);
+        }
+
+        .modern-cup-handle {
+            position: absolute;
+            right: -9px;
+            top: 4px;
+            width: 9px;
+            height: 12px;
+            border: 3px solid var(--dark-brown);
+            border-left: none;
+            border-radius: 0 40px 40px 0;
+        }
+
+        .modern-cup-saucer { width: 46px; height: 4px; border: 3px solid var(--dark-brown); border-top: none; border-radius: 0 0 8px 8px; margin-top: 2px; }
+
+        .coffee-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .steam-container {
+            position: absolute;
+            top: -55px;
+            display: flex;
+            gap: 14px;
+            z-index: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .steam {
+            width: 4px;
+            height: 40px;
+            background-color: var(--dark-brown);
+            border-radius: 50%;
+            filter: blur(1px);
+            opacity: 0;
+            animation: animateSteam 3s linear infinite;
+        }
+
+        @keyframes animateSteam {
+            0% { transform: translateY(0) scaleX(1) translateX(0); opacity: 0; }
+            15% { opacity: 0.6; }
+            50% { transform: translateY(-2px) scaleX(1.5) translateX(6px); }
+            95% { opacity: 0; }
+            100% { transform: translateY(-60px) scaleX(2) translateX(-6px); opacity: 0; }
+        }
+
+        .cup { position: relative; width: 150px; height: 90px; border: 6px solid var(--dark-brown); border-radius: 0 0 70px 70px; z-index: 2; }
+        .handle { position: absolute; right: -35px; top: 15px; width: 35px; height: 40px; border: 6px solid var(--dark-brown); border-left: none; border-radius: 0 50% 50% 0; }
+        .saucer { width: 160px; height: 15px; border: 6px solid var(--dark-brown); border-top: none; border-radius: 0 0 50px 50px; margin-top: 2px; z-index: 2; }
+
+        /* 📜 4. قسم المنيو الرئيسي */
+        .menu-section {
+            padding: 60px 40px;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 50px;
+        }
+
+        .menu-card {
+            background-color: var(--dark-brown);
+            border-radius: 50px; 
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+
+        .menu-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 12px 24px rgba(0,0,0,0.3); }
+        .menu-card img { width: 75px; height: 75px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); transition: transform 0.3s ease; }
+        .menu-card:hover img { transform: scale(1.1) rotate(5deg); }
+        .menu-card span { color: var(--light-beige); font-size: 1.1rem; font-weight: 700; text-transform: lowercase; }
+
+        .menu-footer-text { font-weight: 900; font-style: italic; color: var(--dark-brown); font-size: 2.5rem; text-align: center; margin-top: 40px; }
+
+        /* 🍓 5. قسم المنتجات التفصيلي */
+        .products-section {
+            display: none; 
+            padding: 60px 40px;
+            width: 100%;
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background-color: var(--dark-brown);
+            border-radius: 40px; 
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            color: var(--light-beige);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+        }
+
+        .product-card img {
+            width: 110px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .product-card .title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #f4e4cd;
+        }
+
+        .product-card .price {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #dfc5a4;
+        }
+
+        .section-title-footer {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--dark-brown);
+            margin-top: auto;
+            padding-top: 40px;
+            text-align: center;
+        }
+
+        /* 📍 6. قسم اللوكيشن والأفرع الجديد */
+        .location-section {
+            display: none; /* مخفي بشكل افتراضي ويظهر بالـ JavaScript */
+            background-color: var(--location-bg);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 80px 40px 60px 40px;
+            position: relative;
+            z-index: 5;
+            width: 100%;
+        }
+
+        .location-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .location-title {
+            color: #dfc5a4; /* لون متناسق مع هوية الكوفي مالتك */
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .location-subtitle {
+            color: #a0a0a0;
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+
+        .branch-card {
+            background-color: var(--location-card);
+            border: 1px solid #2a2a2a;
+            border-radius: 35px;
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-10px);
+            border-color: #dfc5a4;
+            box-shadow: 0 12px 30px rgba(223, 197, 164, 0.15);
+        }
+
+        .branch-icon {
+            background-color: rgba(223, 197, 164, 0.1);
+            color: #dfc5a4;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .branch-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .branch-details {
+            color: #b0b0b0;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .branch-hours {
+            border-top: 1px solid #2a2a2a;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 20px 0;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .branch-hours span {
+            color: #dfc5a4;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .branch-hours p {
+            color: #ffffff;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .map-link-btn {
+            background-color: transparent;
+            color: #dfc5a4;
+            border: 2px solid #dfc5a4;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            width: 85%;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .map-link-btn:hover {
+            background-color: #dfc5a4;
+            color: #121212;
+            transform: scale(1.05);
+        }
+
+        /* ➕ زر الإضافات العائم أسفل اليسار */
+        .addons-floating-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--dark-brown);
+            color: var(--light-beige);
+            padding: 15px 30px;
+            border-radius: 35px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: transform 0.2s, background-color 0.2s;
+            border: none;
+        }
+
+        .addons-floating-btn:hover {
+            transform: scale(1.05);
+            background-color: #5c3716;
+        }
+
+        /* 📦 واجهة الإضافات الفرعية المنبثقة (Modal Pop-up) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .modal-content {
+            background-color: var(--light-beige);
+            padding: 40px;
+            border-radius: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            position: relative;
+            text-align: center;
+            border: 4px solid var(--dark-brown);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+        .modal-content h3 { font-size: 2rem; color: var(--dark-brown); margin-bottom: 25px; font-weight: 900; }
+        
+        .addon-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 10px;
+            border-bottom: 2px dashed var(--dark-brown);
+            font-size: 1.2rem;
+            color: var(--dark-brown);
+            font-weight: 700;
+        }
+        .addon-item:last-of-type { border-bottom: none; }
+        .addon-item .price { color: #8a5a36; }
+
+        .close-modal-btn {
+            margin-top: 30px;
+            background-color: var(--dark-brown);
+            color: var(--light-beige);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* التجاوب مع الشاشات */
+        @media (max-width: 1024px) {
+            .menu-grid, .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .branches-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .branches-grid { grid-template-columns: 1fr; gap: 20px; }
+            .location-title { font-size: 2.3rem; }
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid, .products-grid { grid-template-columns: 1fr; gap: 20px; }
+            .brand-title h1 { font-size: 2.2rem; }
+            .brand-title .coffee-text { font-size: 2.4rem; }
+            .section-title-footer { font-size: 1.8rem; }
+            .product-card img { width: 90px; height: 120px; }
+            .addons-floating-btn { bottom: 20px; left: 20px; padding: 12px 22px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-btn" id="menuBtn">
+            <i class="fas fa-utensils"></i>
+            <span>menu</span>
+        </div>
+        <div class="nav-btn" id="locationBtn">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>location</span>
+        </div>
+    </header>
+
+    <div class="coffee-beans-bg" id="coffeeBeansBg">
+        <div class="css-bean b1"></div><div class="css-bean b2"></div><div class="css-bean b3"></div><div class="css-bean b4"></div>
+        <div class="css-bean b5"></div><div class="css-bean b6"></div><div class="css-bean b7"></div><div class="css-bean b8"></div>
+        <div class="css-bean b9"></div><div class="css-bean b10"></div><div class="css-bean b11"></div><div class="css-bean b12"></div>
+    </div>
+
+    <main class="main-container" id="mainContainer">
+        <div class="brand-title">
+            <h1 class="coffee-text">Coffee</h1>
+            <div class="modern-mini-cup">
+                <div class="modern-steam-line"></div>
+                <div class="modern-cup-body"><div class="modern-cup-handle"></div></div>
+                <div class="modern-cup-saucer"></div>
+            </div>
+            <h1>فنجان</h1>
+        </div>
+
+        <div class="coffee-container">
+            <div class="steam-container">
+                <div class="steam" style="animation-delay: 0s;"></div>
+                <div class="steam" style="animation-delay: -0.8s;"></div>
+                <div class="steam" style="animation-delay: -1.6s;"></div>
+                <div class="steam" style="animation-delay: -2.4s;"></div>
+            </div>
+            <div class="cup"><div class="handle"></div></div>
+            <div class="saucer"></div>
+        </div>
+    </main>
+
+    <section class="menu-section" id="menuSection">
+        <div class="menu-grid">
+            <a href="#iceCoffeeSection" class="menu-card" id="iceCoffeeCapsule">
+                <img src="images/ice coffee.png" alt="ice coffee">
+                <span>ice coffee</span>
+            </a>
+            <a href="#hotCoffeeSection" class="menu-card" id="hotCoffeeCapsule">
+                <img src="images/hot coffee.png" alt="hot coffee">
+                <span>Hot coffee</span>
+            </a>
+            <a href="#teaSection" class="menu-card" id="teaCapsule">
+                <img src="images/tea.png" alt="tea">
+                <span>tea</span>
+            </a>
+            <a href="#smoothieSection" class="menu-card" id="smoothieCapsule">
+                <img src="images/smoothie.png" alt="smoothie">
+                <span>smoothie</span>
+            </a>
+            <a href="#dessertSection" class="menu-card" id="dessertCapsule">
+                <img src="images/desert.png" alt="dessert">
+                <span>Dessert</span>
+            </a>
+            <a href="#pastriesSection" class="menu-card" id="pastriesCapsule">
+                <img src="images/pastries.png" alt="pastries">
+                <span>pastries</span>
+            </a>
+            <a href="#iceCreamSection" class="menu-card" id="iceCreamCapsule">
+                <img src="images/ice cram.png" alt="ice cream">
+                <span>ice cream</span>
+            </a>
+            <a href="#bakedGoodsSection" class="menu-card" id="bakedGoodsCapsule">
+                <img src="images/Baked Goods.png" alt="baked goods">
+                <span>baked goods</span>
+            </a>
+        </div>
+        <h2 class="menu-footer-text">من حبة البن إلى فنجانك، رحلة من الجودة</h2>
+    </section>
+
+    <section class="products-section" id="iceCoffeeSection">
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/سبانش.png" alt="آيس سبانش لاتيه">
+                <div class="title">آيس سبانش لاتيه</div>
+                <div class="price">4,500 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/بستاشيو.png" alt="آيس بستاشيو لاتيه">
+                <div class="title">آيس بستاشيو لاتيه</div>
+                <div class="price">5,000 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/امريكانو.png" alt="آيس أمريكانو">
+                <div class="title">آيس أمريكانو</div>
+                <div class="price">3,500 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/موكا.png" alt="آيس موكا">
+                <div class="title">آيس موكا</div>
+                <div class="price">4,500 د.ع</div>
+            </div>
+        </div>
+        <h2 class="section-title-footer">ice coffee</h2>
+    </section>
+
+    <section class="products-section" id="hotCoffeeSection">
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/اسبريسو.png" alt="إسبريسو">
+                <div class="title">إسبريسو</div>
+                <div class="price">2,500 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/كابتشينو.png" alt="كابتشينو">
+                <div class="title">كابتشينو</div>
+                <div class="price">4,000 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/لاتيه.png" alt="لاتيه">
+                <div class="title">لاتيه</div>
+                <div class="price">4,000 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/ميكاتو.png" alt="ماكياتو">
+                <div class="title">ماكياتو</div>
+                <div class="price">3,500 د.ع</div>
+            </div>
+        </div>
+        <h2 class="section-title-footer">Hot coffee</h2>
+    </section>
+
+    <section class="products-section" id="smoothieSection">
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/فراولة.png" alt="سموذي فراولة">
+                <div class="title">سموذي فراولة</div>
+                <div class="price">3,000 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/مانكو.png" alt="سموذي مانجو">
+                <div class="title">سموذي مانكو</div>
+                <div class="price">3,500 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/موز.png" alt="ميكس بيري">
+                <div class="title">سموذي موز</div>
+                <div class="price">4,500 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/فراولةوموز.png" alt="سموذي فراولة وموز">
+                <div class="title">سموذي فراولة و موز</div>
+                <div class="price">4,500 د.ع</div>
+            </div>
+        </div>
+        <h2 class="section-title-footer">smoothie</h2>
+    </section>
+
+    <section class="products-section" id="teaSection">
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/tea.png" alt="شاي">
+                <div class="title">شاي</div>
+                <div class="price">2,000 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/tea.png" alt="شاي اخضر">
+                <div class="title">شاي اخضر</div>
+                <div class="price">3,000 د.ع</div>
+            </div>
+        </div>
+        <h2 class="section-title-footer">tea</h2>
+    </section>
+
+    <section class="products-section" id="dessertSection">
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/كريب.png" alt="كريب نوتيلا">
+                <div class="title">كريب نوتيلا</div>
+                <div class="price">5,000 د.ع</div>
+            </div>
+            <div class="product-card">
+                <img src="images/وافل.png" alt="وافل بلجيكي">
+                <div class="title">وافل بلجيكي</div>
+                <div class="price">5,500 د.ع</div>
+            </div>
+        </div>
+        <h2 class="section-title-footer">Dessert</h2>
+    </section>
+
+    <section class="products-section" id="pastriesSection">
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/كرواسون_سادة.png" alt="كرواسون سادة">
+                <div class="title">كرواسون سادة</div>
+                <div class="price">3,000 د.ع</div>
+            </div>
+        </div>
+        <h2 class="section-title-footer">pastries</h2>
+    </section>
+
+    <section class="products-section" id="iceCreamSection">
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/فانيلا_آيس.png" alt="آيس كريم فانيلا">
+                <div class="title">آيس كريم فانيلا</div>
+                <div class="price">3,000 د.ع</div>
+            </div>
+        </div>
+        <h2 class="section-title-footer">ice cream</h2>
+    </section>
+
+    <section class="products-section" id="bakedGoodsSection">
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/توست.png" alt="خبز توست">
+                <div class="title">خبز توست</div>
+                <div class="price">2,500 د.ع</div>
+            </div>
+        </div>
+        <h2 class="section-title-footer">baked goods</h2>
+    </section>
+
+    <section class="location-section" id="locationSection">
+        <div class="location-container">
+            <h1 class="location-title">أفرعنا</h1>
+            <p class="location-subtitle">تفضل بزيارتنا في أحد فروعنا واستمتع بأجود أنواع القهوة</p>
+
+            <div class="branches-grid">
+                <div class="branch-card">
+                    <div class="branch-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h2 class="branch-name">فرع اليرموك</h2>
+                    <p class="branch-details">بغداد - حي اليرموك - الشارع العام</p>
+                    <div class="branch-hours">
+                        <span><i class="far fa-clock"></i> أوقات العمل:</span>
+                        <p>8:00 صباحاً - 12:00 منتصف الليل</p>
+                    </div>
+                    <a href="https://maps.google.com" target="_blank" class="map-link-btn">عرض على الخريطة</a>
+                </div>
+
+                <div class="branch-card">
+                    <div class="branch-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h2 class="branch-name">فرع الجادرية</h2>
+                    <p class="branch-details">بغداد - الجادرية - قرب جامعة بغداد</p>
+                    <div class="branch-hours">
+                        <span><i class="far fa-clock"></i> أوقات العمل:</span>
+                        <p>8:00 صباحاً - 1:00 بعد منتصف الليل</p>
+                    </div>
+                    <a href="https://maps.google.com" target="_blank" class="map-link-btn">عرض على الخريطة</a>
+                </div>
+
+                <div class="branch-card">
+                    <div class="branch-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h2 class="branch-name">فرع الكرادة</h2>
+                    <p class="branch-details">بغداد - الكرادة داخل - العرصات</p>
+                    <div class="branch-hours">
+                        <span><i class="far fa-clock"></i> أوقات العمل:</span>
+                        <p>24 ساعة (طيلة أيام الأسبوع)</p>
+                    </div>
+                    <a href="https://maps.google.com" target="_blank" class="map-link-btn">عرض على الخريطة</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <button class="addons-floating-btn" id="openAddonsBtn" style="display: none;">
+        <i class="fas fa-plus"></i>
+        <span>إضافات</span>
+    </button>
+
+    <div class="modal-overlay" id="addonsModal">
+        <div class="modal-content">
+            <h3>قائمة الإضافات ✨</h3>
+            <div class="addon-list">
+                <div class="addon-item"><span>إضافة سيرب فانيلا</span><span class="price">+1,000 د.ع</span></div>
+                <div class="addon-item"><span>إضافة سيرب كراميل</span><span class="price">+1,000 د.ع</span></div>
+                <div class="addon-item"><span>إضافة كراميل صوص</span><span class="price">+1,500 د.ع</span></div>
+            </div>
+            <button class="close-modal-btn" id="closeAddonsBtn">إغلاق القائمة</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menuBtn');
+            const locationBtn = document.getElementById('locationBtn');
+            const mainContainer = document.getElementById('mainContainer');
+            const menuSection = document.getElementById('menuSection');
+            const locationSection = document.getElementById('locationSection');
+            const coffeeBeansBg = document.getElementById('coffeeBeansBg');
+            
+            const openAddonsBtn = document.getElementById('openAddonsBtn');
+            const addonsModal = document.getElementById('addonsModal');
+            const closeAddonsBtn = document.getElementById('closeAddonsBtn');
+
+            // مصفوفة أقسام المنتجات
+            const productSections = [
+                document.getElementById('iceCoffeeSection'),
+                document.getElementById('hotCoffeeSection'),
+                document.getElementById('teaSection'),
+                document.getElementById('smoothieSection'),
+                document.getElementById('dessertSection'),
+                document.getElementById('pastriesSection'),
+                document.getElementById('iceCreamSection'),
+                document.getElementById('bakedGoodsSection')
+            ];
+
+            const categories = [
+                { capsule: document.getElementById('iceCoffeeCapsule'), section: document.getElementById('iceCoffeeSection') },
+                { capsule: document.getElementById('hotCoffeeCapsule'), section: document.getElementById('hotCoffeeSection') },
+                { capsule: document.getElementById('teaCapsule'), section: document.getElementById('teaSection') },
+                { capsule: document.getElementById('smoothieCapsule'), section: document.getElementById('smoothieSection') },
+                { capsule: document.getElementById('dessertCapsule'), section: document.getElementById('dessertSection') },
+                { capsule: document.getElementById('pastriesCapsule'), section: document.getElementById('pastriesSection') },
+                { capsule: document.getElementById('iceCreamCapsule'), section: document.getElementById('iceCreamSection') },
+                { capsule: document.getElementById('bakedGoodsCapsule'), section: document.getElementById('bakedGoodsSection') }
+            ];
+
+            // إخفاء كل أقسام المنتجات التفصيلية
+            function hideAllProductSections() {
+                productSections.forEach(sec => {
+                    if(sec) sec.style.display = 'none';
+                });
+                if(openAddonsBtn) openAddonsBtn.style.display = 'none';
+            }
+
+            // عند الضغط على زر اللوكيشن في الهيدر
+            locationBtn.addEventListener('click', () => {
+                // 1. إخفاء الشاشة الرئيسية والمنيو وكل أقسام المنتجات وحبات القهوة الخلفية
+                mainContainer.style.display = 'none';
+                menuSection.style.display = 'none';
+                coffeeBeansBg.style.display = 'none';
+                hideAllProductSections();
+
+                // 2. إظهار قسم الموقع
+                locationSection.style.display = 'block';
+                
+                // سكرول لأول الصفحة تلقائياً
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // عند الضغط على زر المنيو في الهيدر (للرجوع)
+            menuBtn.addEventListener('click', () => {
+                // إخفاء قسم اللوكيشن وأقسام المنتجات
+                locationSection.style.display = 'none';
+                hideAllProductSections();
+
+                // إرجاع الشاشة الرئيسية والمنيو وحبات القهوة
+                mainContainer.style.display = 'flex';
+                menuSection.style.display = 'flex';
+                coffeeBeansBg.style.display = 'block';
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // تفعيل كبسولات المنيو للانتقال للمنتجات
+            categories.forEach(item => {
+                if(item.capsule && item.section) {
+                    item.capsule.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        
+                        // إخفاء الرئيسية والمنيو
+                        mainContainer.style.display = 'none';
+                        menuSection.style.display = 'none';
+                        locationSection.style.display = 'none';
+                        
+                        // إخفاء الباقين وإظهار القسم المطلوب
+                        hideAllProductSections();
+                        item.section.style.display = 'flex';
+                        
+                        // إظهار زر الإضافات العائم
+                        if(openAddonsBtn) openAddonsBtn.style.display = 'flex';
+                        
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+            });
+
+            // التحكم بالـ Modal مالت الإضافات
+            if(openAddonsBtn && addonsModal && closeAddonsBtn) {
+                openAddonsBtn.addEventListener('click', () => addonsModal.classList.add('active'));
+                closeAddonsBtn.addEventListener('click', () => addonsModal.classList.remove('active'));
+                addonsModal.addEventListener('click', (e) => {
+                    if(e.target === addonsModal) addonsModal.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
